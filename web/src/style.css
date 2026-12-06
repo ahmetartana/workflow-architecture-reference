@@ -1,0 +1,13 @@
+:root { color-scheme: light dark; font-family: system-ui, sans-serif; line-height: 1.5; }
+body { margin: 0; }
+main { max-width: 54rem; padding: 3rem 1.5rem; margin: auto; }
+h1 { font-size: clamp(2rem, 6vw, 3.5rem); line-height: 1.13; margin: .4rem 0; }
+h2 { font-size: 1.05rem; margin: .2rem 0; }
+.eyebrow { color: GrayText; font-size: .75rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; }
+.feedback { min-height: 1.5rem; }
+.requests { list-style: none; padding: 0; }
+.requests li { border-top: 1px solid GrayText; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .8rem; padding: 1rem 0; }
+.decision { display: flex; gap: .6rem; flex-wrap: wrap; align-items: center; }
+.status { font-weight: 600; }
+button { font: inherit; padding: .45rem .8rem; cursor: pointer; }
+button:disabled { cursor: default; }
