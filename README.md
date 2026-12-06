@@ -1,15 +1,30 @@
 # Approval Workflow
-A small architecture reference for a decision that must be applied once, even if the client retries. It uses React and ASP.NET Core, two fictional approval requests, and no external services.
+
+**Apply a decision once, even when the client has to retry.** A React UI calls an ASP.NET Core API; the workflow records the decision and its replay receipt together under one lock. This keeps the invariant visible in a single process, without a database or external services.
+
+## 30-second demo
+
+Start the API with the first command below, then run `node scripts/demo.mjs` from the repository root. The script sends real HTTP requests and checks the response bodies and final state:
+
+```text
+Approval AR-101 starts as pending (version 0).
+1. Approve              200  approved, version 1
+2. Retry with same key  200  replay, still version 1
+3. Change the decision  409  key already used
+4. Try a new key        409  decision is already final
+```
+
+Use a fresh API session each time. To try the React screen instead, start Vite as shown below.
 
 ## Run it
-Requirements: .NET 8 SDK and Node.js 22.12+ (or Node.js 24).
+Requirements: .NET 10 SDK and Node.js 22.12+ (or Node.js 24).
 
-In one terminal from the repo root:
+Start the API from the repository root:
 ```sh
 dotnet run --project src/Workflow.Api -- --urls http://127.0.0.1:5080
 ```
 
-In another:
+For the browser UI, open a second terminal:
 ```sh
 cd web
 npm ci
@@ -47,7 +62,7 @@ npm --prefix web ci
 npm --prefix web run build
 ```
 
-The dependency-free .NET test runner exits nonzero on failure. It covers replay, changed payloads, concurrent retries, and competing decisions. The frontend command checks the production build; it does not replace browser-level tests.
+The dependency-free .NET test runner covers replay, changed payloads, concurrent retries, and competing decisions. [GitHub Actions](.github/workflows/verify.yml) also runs the HTTP demo and builds the frontend. The frontend build does not replace browser-level tests.
 
 ## Decisions and limits
 
